@@ -1,0 +1,16 @@
+<% content_for :title, site_name %>
+<% content_for :description, "Essays and analysis by #{site_name}." %>
+<h1 class="pagehead">Writing</h1>
+<% if @posts.empty? %>
+  <p class="empty">Nothing is published here yet.</p>
+<% else %>
+  <ul class="list">
+    <% @posts.each do |post| %>
+      <li>
+        <a class="title" href="<%= post_path(post) %>"><%= post.title %></a>
+        <p class="meta"><%= post_date(post.published_at) %> &middot; <%= post.reading_minutes %> min read</p>
+        <% if post.summary.present? %><p class="sum"><%= post.summary %></p><% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

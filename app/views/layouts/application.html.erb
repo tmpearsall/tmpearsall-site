@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <% title = content_for?(:title) ? yield(:title) : site_name %>
+    <% description = content_for?(:description) ? yield(:description) : "Essays and analysis by #{site_name}." %>
+    <% canonical = content_for?(:canonical) ? yield(:canonical) : "#{site_base}#{request.path}" %>
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= description %>">
+    <link rel="canonical" href="<%= canonical %>">
+    <link rel="alternate" type="application/atom+xml" title="<%= site_name %>" href="<%= site_base %>/feed">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <meta property="og:type" content="<%= content_for?(:og_type) ? yield(:og_type) : "website" %>">
+    <meta property="og:site_name" content="<%= site_name %>">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:description" content="<%= description %>">
+    <meta property="og:url" content="<%= canonical %>">
+    <% if content_for?(:og_image) %>
+      <meta property="og:image" content="<%= yield(:og_image) %>">
+      <meta name="twitter:card" content="summary_large_image">
+    <% else %>
+      <meta name="twitter:card" content="summary">
+    <% end %>
+    <meta name="twitter:title" content="<%= title %>">
+    <meta name="twitter:description" content="<%= description %>">
+
+    <%= tag.script type: "application/ld+json" do %>
+      <%= raw({ "@context": "https://schema.org", "@type": "Person", name: site_name, url: site_base }.to_json) %>
+    <% end %>
+    <%= yield(:jsonld) if content_for?(:jsonld) %>
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <header class="top"><a class="brand" href="<%= root_path %>"><%= site_name %></a></header>
+    <main><%= yield %></main>
+    <footer class="foot">&copy; <%= Time.current.year %> <%= site_name %> &middot; <a href="<%= site_base %>/feed">Feed</a></footer>
+  </body>
+</html>
