@@ -50,3 +50,17 @@ section { margin-top:34px; }
 .portrait figcaption { font-size:.8rem; color:var(--mut); margin-top:6px; }
 article .portrait { max-width:26rem; margin:16px 0 22px; }
 @media (min-width:40rem) { .hero { grid-template-columns:1.1fr 1fr; gap:32px; } }
+
+/* Band: royal blue with faint map contour lines, under the header */
+.band { background-color:var(--primary-deep); background-image:url(/contours.svg), linear-gradient(180deg, var(--primary), var(--primary-deep)); background-size:cover, auto; background-position:center; color:#fff; }
+.band-in { width:100%; max-width:42rem; margin:0 auto; padding:34px max(16px, env(safe-area-inset-right, 0px)) 38px max(16px, env(safe-area-inset-left, 0px)); }
+.band h1 { color:#fff; margin:0; font-size:2.2rem; }
+.band-hero .band-in { padding-top:42px; padding-bottom:50px; }
+.band .hero { padding:0; }
+.band .hero h1 { font-size:2.8rem; margin:0 0 .3em; }
+.band .lead { color:rgba(255,255,255,.94); }
+.band .btn { background:var(--accent); color:#14213d; }
+.band .btn:hover { background:#f0cb5c; }
+.band .portrait img { border-bottom-color:var(--accent); box-shadow:0 10px 30px rgba(8,18,60,.35); }
+.band .portrait figcaption { color:rgba(255,255,255,.75); }
+main { padding-top:34px; }
