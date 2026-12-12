@@ -67,3 +67,6 @@ main { padding-top:34px; }
 
 /* Home band: the boat photo under a royal-blue wash */
 .band-hero { background-image:linear-gradient(180deg, rgba(65,105,225,.78), rgba(27,63,172,.9)), url(/boat.jpg); background-size:cover, cover; background-position:center, center 72%; }
+
+/* Page bands: a frieze of computers, 1980s to today, drawn as plain line art */
+.band:not(.band-hero) { background-image:url(/computers.svg), linear-gradient(180deg, var(--primary), var(--primary-deep)); background-size:auto 100%, auto; background-repeat:repeat-x, no-repeat; background-position:left bottom, center; }
