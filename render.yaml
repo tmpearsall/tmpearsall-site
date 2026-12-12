@@ -18,8 +18,8 @@ services:
       - tmpearsall.com
       - www.tmpearsall.com
     healthCheckPath: /up
-    buildCommand: "bundle install && bundle exec rails assets:precompile && bundle exec rails db:prepare"
-    startCommand: "bundle exec puma -C config/puma.rb"
+    buildCommand: "bundle install && bundle exec rails assets:precompile"
+    startCommand: "bundle exec rails db:prepare && bundle exec puma -C config/puma.rb"   # db:prepare runs here: the disk is only mounted at runtime, not at build
     disk:
       name: tmpearsall-site-data
       mountPath: /opt/render/project/src/storage   # verify against Render's actual runtime path
