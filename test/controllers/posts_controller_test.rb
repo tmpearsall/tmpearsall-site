@@ -7,16 +7,16 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     @draft = Post.create!(title: "Secret draft", slug: "secret-draft", body: "<p>Not yet.</p>")
   end
 
-  test "index lists published posts only" do
-    get root_path
+  test "writing index lists published posts only" do
+    get writing_path
     assert_response :success
     assert_select "a.title", text: "Live piece"
     assert_select "a.title", text: "Secret draft", count: 0
   end
 
-  test "empty index says so" do
+  test "empty writing index says so" do
     Post.delete_all
-    get root_path
+    get writing_path
     assert_select ".empty"
   end
 

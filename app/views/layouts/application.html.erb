@@ -36,7 +36,8 @@
   </head>
 
   <body>
-    <header class="top"><a class="brand" href="<%= root_path %>"><%= site_name %></a></header>
+    <header class="top"><div class="bar"><a class="brand" href="<%= root_path %>"><%= site_name %></a>
+      <nav><a href="<%= about_path %>">About</a><a href="<%= publications_path %>">Publications</a><a href="<%= writing_path %>">Writing</a></nav></div></header>
     <main><%= yield %></main>
     <footer class="foot">&copy; <%= Time.current.year %> <%= site_name %> &middot; <a href="<%= site_base %>/feed">Feed</a></footer>
   </body>

@@ -1,0 +1,11 @@
+<% content_for :title, "Publications | #{site_name}" %>
+<% content_for :description, "Publications and companies run by Troy M. Pearsall: DoAyni, Oluwadi, Osparna, Parallex and Parallex Prints." %>
+<h1>Publications</h1>
+<ul class="cards">
+  <% @publications.each do |pub| %>
+    <li>
+      <a class="title" href="<%= pub[:url] %>" rel="noopener"><%= pub[:name] %></a>
+      <p class="sum"><%= pub[:about] %></p>
+    </li>
+  <% end %>
+</ul>

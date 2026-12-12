@@ -1,0 +1,36 @@
+<% content_for :title, "#{site_name} | Founder, writer, builder" %>
+<% content_for :description, "Troy M. Pearsall founded Osparna and writes about data, investing and how people decide. Links to his publications and companies." %>
+<section class="hero">
+  <h1><%= site_name %></h1>
+  <p class="lead">I build software and write about data, money and how people make decisions. I founded Osparna, a decision-intelligence platform for investors.</p>
+  <p><a class="btn" href="<%= about_path %>">About me</a></p>
+</section>
+
+<section>
+  <h2 class="pagehead">Publications</h2>
+  <ul class="cards">
+    <% @publications.each do |pub| %>
+      <li>
+        <a class="title" href="<%= pub[:url] %>" rel="noopener"><%= pub[:name] %></a>
+        <p class="sum"><%= pub[:about] %></p>
+      </li>
+    <% end %>
+  </ul>
+  <p><a href="<%= publications_path %>">All publications</a></p>
+</section>
+
+<% if @posts.any? %>
+  <section>
+    <h2 class="pagehead">Writing</h2>
+    <ul class="list">
+      <% @posts.each do |post| %>
+        <li>
+          <a class="title" href="<%= post_path(post) %>"><%= post.title %></a>
+          <p class="meta"><%= post_date(post.published_at) %> &middot; <%= post.reading_minutes %> min read</p>
+          <% if post.summary.present? %><p class="sum"><%= post.summary %></p><% end %>
+        </li>
+      <% end %>
+    </ul>
+    <p><a href="<%= writing_path %>">All writing</a></p>
+  </section>
+<% end %>
