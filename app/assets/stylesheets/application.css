@@ -42,3 +42,11 @@ a { color:var(--acc); }
 .cards .title:hover { text-decoration:underline; }
 .cards .sum { margin:4px 0 0; }
 section { margin-top:34px; }
+
+.hero { display:grid; grid-template-columns:1fr; gap:22px; align-items:center; }
+.hero-text { min-width:0; }
+.portrait { margin:0; min-width:0; }
+.portrait img { display:block; width:100%; max-width:100%; height:auto; border-radius:10px; border-bottom:6px solid var(--primary); }
+.portrait figcaption { font-size:.8rem; color:var(--mut); margin-top:6px; }
+article .portrait { max-width:26rem; margin:16px 0 22px; }
+@media (min-width:40rem) { .hero { grid-template-columns:1.1fr 1fr; gap:32px; } }
