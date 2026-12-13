@@ -1,12 +1,16 @@
-/* Warm "home" palette: paper, ink, sea-teal and brass. Edit freely. */
+/* Bold palette after Matisse's cut-outs: ultramarine, yellow, red, orange on warm paper. Edit freely. */
 :root {
-  --primary: #2f5d62;
-  --primary-deep: #1f4348;
-  --primary-soft: #dde8e3;
-  --accent: #b9852f;
-  --text: #3a2f26;
-  --mut: #756857;
-  --line: #e3d7bf;
-  --bg: #faf5ea;
-  --paper: #fffdf7;
+  --primary: #1d3fb8;
+  --primary-deep: #122a7d;
+  --primary-soft: #dfe6fb;
+  --yellow: #f6c514;
+  --red: #d8281e;
+  --orange: #ee7d1a;
+  --accent: #e8a200;
+  --text: #1d1814;
+  --mut: #5a5047;
+  --line: #e0cf9f;
+  --bg: #f7e8c0;
+  --paper: #fffaf0;
+  --foot: #14110e;
 }
