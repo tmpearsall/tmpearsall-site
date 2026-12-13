@@ -17,31 +17,26 @@
 </div></div>
 <% end %>
 
-<section>
-  <h2 class="pagehead">Publications</h2>
-  <ul class="cards">
-    <% @publications.each do |pub| %>
-      <li>
-        <a class="title" href="<%= pub[:url] %>" rel="noopener"><%= pub[:name] %></a>
-        <p class="sum"><%= pub[:about] %></p>
-      </li>
-    <% end %>
-  </ul>
-  <p><a href="<%= publications_path %>">All publications</a></p>
-</section>
-
 <% if @posts.any? %>
   <section>
     <h2 class="pagehead">Writing</h2>
     <ul class="list">
       <% @posts.each do |post| %>
-        <li>
-          <a class="title" href="<%= post_path(post) %>"><%= post.title %></a>
-          <p class="meta"><%= post_date(post.published_at) %> &middot; <%= post.reading_minutes %> min read</p>
-          <% if post.summary.present? %><p class="sum"><%= post.summary %></p><% end %>
+        <li class="item">
+          <% if post.image_url.present? %><a class="thumb" href="<%= post_path(post) %>" tabindex="-1" aria-hidden="true"><img src="<%= post.image_url %>" alt="" width="96" height="96" loading="lazy"></a><% end %>
+          <div class="item-text">
+            <a class="title" href="<%= post_path(post) %>"><%= post.title %></a>
+            <p class="meta"><%= post_date(post.published_at) %> &middot; <%= post.reading_minutes %> min read</p>
+            <% if post.summary.present? %><p class="sum"><%= post.summary %></p><% end %>
+          </div>
         </li>
       <% end %>
     </ul>
     <p><a href="<%= writing_path %>">All writing</a></p>
   </section>
 <% end %>
+
+<figure class="print">
+  <img src="/boat.jpg" alt="A white sailboat, Mañana Mañana, tied up at a snowy marina in a blizzard" width="967" height="510" loading="lazy">
+  <figcaption>Mañana Mañana, my first boat, in the blizzard.</figcaption>
+</figure>

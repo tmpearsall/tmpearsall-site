@@ -13,10 +13,14 @@
     "image" => @post.image_url.presence
   }.compact.to_json.gsub("</", "<\\/")) %></script>
 <% end %>
-<article>
+<% content_for :band do %>
+<div class="band band-post<%= " has-cover" if @post.image_url.present? %>"><div class="band-in">
   <h1><%= @post.title %></h1>
   <p class="meta">By <%= @post.author %> &middot; <%= post_date(@post.published_at) %> &middot; <%= @post.reading_minutes %> min read</p>
   <% if @post.summary.present? %><p class="summary"><%= @post.summary %></p><% end %>
+</div></div>
+<% end %>
+<article>
   <% if @post.image_url.present? %><img class="cover" src="<%= @post.image_url %>" alt=""><% end %>
   <div class="body"><%= post_body(@post) %></div>
 </article>

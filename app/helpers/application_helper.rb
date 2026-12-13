@@ -9,4 +9,8 @@ module ApplicationHelper
   end
 
   def post_date(time) = time.in_time_zone("Eastern Time (US & Canada)").strftime("%B %-d, %Y")
+
+  def site_links
+    PagesController::PUBLICATIONS
+  end
 end
