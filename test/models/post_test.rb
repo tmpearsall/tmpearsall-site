@@ -21,4 +21,26 @@ class PostTest < ActiveSupport::TestCase
     Post.create!(title: "F", slug: "f", body: "x", status: "published", published_at: 1.day.from_now)
     assert_empty Post.published
   end
+
+  test "import! creates a draft, then publishes and unpublishes by status" do
+    data = { "slug" => "a-post", "title" => "A post", "body" => "<p>x</p>" }
+    post = Post.import!(data)
+    assert_not post.published?
+    Post.import!(data.merge("status" => "published"))
+    assert post.reload.published?
+    Post.import!(data.merge("title" => "Renamed"))
+    assert post.reload.published?
+    assert_equal "Renamed", post.title
+    Post.import!(data.merge("status" => "draft"))
+    assert_not post.reload.published?
+  end
+
+  test "sync_from_files! loads db/posts and is safe to repeat" do
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, "p.json"), { slug: "from-file", title: "T", body: "<p>x</p>", status: "published" }.to_json)
+      2.times { Post.sync_from_files!(File.join(dir, "*.json")) }
+    end
+    assert_equal 1, Post.where(slug: "from-file").count
+    assert Post.find_by!(slug: "from-file").published?
+  end
 end

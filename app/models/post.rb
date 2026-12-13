@@ -21,4 +21,25 @@ class Post < ApplicationRecord
 
   def publish!(at: Time.current) = update!(status: "published", published_at: published_at || at)
   def unpublish! = update!(status: "draft", published_at: nil)
+
+  POST_FILES = "db/posts/*.json".freeze
+
+  # Create or update one post from a hash (the same keys as a db/posts file). New posts start as drafts.
+  # "status" is honoured when present: "published" publishes it, "draft" takes it down. Absent leaves it alone.
+  def self.import!(data)
+    post = find_or_initialize_by(slug: data.fetch("slug"))
+    post.assign_attributes(data.slice("title", "summary", "body", "image_url", "author").compact)
+    post.status = "draft" if post.new_record?
+    post.save!
+    case data["status"]
+    when "published" then post.publish! unless post.published?
+    when "draft" then post.unpublish! if post.published?
+    end
+    post
+  end
+
+  # Import every db/posts/*.json. Safe to run on every boot: it never deletes a post.
+  def self.sync_from_files!(glob = Rails.root.join(POST_FILES).to_s)
+    Dir[glob].sort.map { |path| import!(JSON.parse(File.read(path))) }
+  end
 end

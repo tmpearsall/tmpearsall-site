@@ -13,13 +13,14 @@ namespace :posts do
     puts "#{post.slug} is a draft again"
   end
 
-  desc "Create or update a post from a JSON file (title, slug, summary, body, image_url, author). Always saved as a draft."
+  desc "Create or update a post from a JSON file (title, slug, summary, body, image_url, author, status). New posts are drafts."
   task :import, [ :path ] => :environment do |_t, args|
-    data = JSON.parse(File.read(args[:path]))
-    post = Post.find_or_initialize_by(slug: data.fetch("slug"))
-    post.assign_attributes(data.slice("title", "summary", "body", "image_url", "author").compact)
-    post.status = "draft" if post.new_record?
-    post.save!
+    post = Post.import!(JSON.parse(File.read(args[:path])))
     puts "Saved #{post.slug} (#{post.status})"
+  end
+
+  desc "Import every db/posts/*.json (also runs when the server boots)"
+  task sync: :environment do
+    Post.sync_from_files!.each { |post| puts "Synced #{post.slug} (#{post.status})" }
   end
 end
