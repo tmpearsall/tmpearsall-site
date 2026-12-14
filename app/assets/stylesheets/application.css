@@ -62,7 +62,7 @@ section { margin-top:40px; }
 article .portrait { max-width:26rem; margin:16px 0 26px; }
 .print { margin:44px 0 0; }
 .print img { transform:rotate(-.6deg); box-shadow:7px 7px 0 var(--red); }
-@media (min-width:40rem) { .hero { grid-template-columns:1.1fr 1fr; gap:36px; } }
+@media (min-width:40rem) { .hero { grid-template-columns:1.3fr 1fr; gap:36px; } }
 
 /* Publications: a plain list, each with a bar in its own color */
 .cards { list-style:none; margin:0 0 14px; padding:0; display:grid; gap:20px; }
@@ -82,7 +82,10 @@ article .portrait { max-width:26rem; margin:16px 0 26px; }
 .band h1::after { content:""; display:block; width:3rem; height:4px; background:var(--yellow); margin-top:14px; }
 .band-hero .band-in { padding-top:14px; padding-bottom:40px; }
 .band .hero { padding:0; }
-.band .hero h1 { font-size:2.7rem; margin:0 0 .3em; }
+.band .hero h1 { font-size:2.1rem; white-space:nowrap; margin:0 0 .3em; }
+/* Home: the big name below is the brand, so the header shows only the nav */
+.top:has(+ .band-hero) .brand { display:none; }
+.top:has(+ .band-hero) .bar { justify-content:flex-end; }
 .band .hero h1::after { display:none; }
 .band .lead { color:#fff; }
 .band .btn { color:#fff; border-bottom-color:var(--yellow); }
