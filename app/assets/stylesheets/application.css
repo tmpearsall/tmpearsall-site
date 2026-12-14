@@ -1,7 +1,7 @@
 /* Colors come from palette.css; dark-mode overrides live here. Bold and flat, after Matisse's cut-outs; Flohr's amber glow in the dark. */
-:root { --fg: var(--text); --rule: var(--line); --acc: var(--primary); --stripe: var(--yellow); }
+:root { --fg: var(--text); --rule: var(--line); --acc: var(--crimson); --stripe: var(--yellow); }
 @media (prefers-color-scheme: dark) {
-  :root { --bg:#14100d; --paper:#1e1813; --fg:#f1e7d3; --mut:#bfae92; --rule:#3a2e24; --acc:#ffb347; --accent:#f6c514; --primary:#1a2d80; --foot:#0b0908; color-scheme: dark; }
+  :root { --bg:#14100d; --paper:#1e1813; --fg:#f1e7d3; --mut:#bfae92; --rule:#3a2e24; --acc:#ffb347; --accent:#f6c514; --primary:#14402c; --green:#4fae82; --foot:#0b0908; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 ::selection { background:var(--yellow); color:#1d1814; }
@@ -15,9 +15,9 @@ body { margin:0; background:var(--bg); color:var(--fg); font:19px/1.75 Georgia,"
 .top .brand { font:italic 400 1.5rem/1.2 Georgia,"Iowan Old Style",serif; color:#fff; text-decoration:none; }
 .top .brand::before { content:""; display:inline-block; width:.5em; height:.5em; border-radius:50%; background:var(--red); margin-right:.5em; vertical-align:.08em; }
 .top nav { display:flex; gap:20px; font:1rem/1 Georgia,"Iowan Old Style",serif; }
-.top nav a { color:#dfe6ff; text-decoration:none; padding-bottom:3px; border-bottom:2px solid transparent; }
+.top nav a { color:#fff3e0; text-decoration:none; padding-bottom:3px; border-bottom:2px solid transparent; }
 .top nav a:hover { color:#fff; border-bottom-color:var(--yellow); }
-main { padding-top:28px; padding-bottom:56px; }
+main { padding-top:32px; padding-bottom:56px; padding-left:max(24px, env(safe-area-inset-left, 0px)); padding-right:max(24px, env(safe-area-inset-right, 0px)); background:var(--paper); box-shadow:8px 8px 0 var(--red); }
 
 .pagehead { font:italic 400 1.5rem/1.3 Georgia,serif; color:var(--fg); margin:0 0 14px; }
 .pagehead::after { content:""; display:block; width:2.6rem; height:4px; background:var(--red); margin-top:8px; }
@@ -43,7 +43,7 @@ section { margin-top:40px; }
 .foot { margin-top:0; padding-top:28px; padding-bottom:40px; background:var(--foot); color:#d9ceb8; font:italic .9rem/1.5 Georgia,serif; box-shadow:0 0 0 100vmax var(--foot); clip-path:inset(0 -100vmax); border-top:0; }
 .foot a { color:var(--yellow); }
 .foot .sites { display:flex; flex-wrap:wrap; gap:6px 20px; margin:0 0 14px; font-style:normal; font-size:1rem; }
-.foot .sites a { color:#f6e7bf; text-decoration:none; border-bottom:2px solid #6a5a3f; }
+.foot .sites a { color:#ffe2b0; text-decoration:none; border-bottom:2px solid #8a5a30; }
 .foot .sites a:hover { color:var(--yellow); border-bottom-color:var(--yellow); }
 
 /* Home */
@@ -69,7 +69,7 @@ article .portrait { max-width:26rem; margin:16px 0 26px; }
 .cards li { padding:0 0 0 18px; border-left:5px solid var(--red); }
 .cards li:nth-child(4n+2) { border-left-color:var(--primary); }
 .cards li:nth-child(4n+3) { border-left-color:var(--yellow); }
-.cards li:nth-child(4n+4) { border-left-color:var(--orange); }
+.cards li:nth-child(4n+4) { border-left-color:var(--brown); }
 .cards .title { font-size:1.2rem; font-weight:700; text-decoration:none; }
 .cards .title:hover { text-decoration:underline; text-decoration-color:var(--accent); }
 .cards .sum { margin:2px 0 0; }
@@ -87,8 +87,8 @@ article .portrait { max-width:26rem; margin:16px 0 26px; }
 .band .lead { color:#fff; }
 .band .btn { color:#fff; border-bottom-color:var(--yellow); }
 .band .btn:hover { color:var(--yellow); }
-.band .meta { color:#c9d4ff; }
-.band .summary { color:#e6ebff; }
+.band .meta { color:#ffe9c9; }
+.band .summary { color:#fff3e0; }
 
 /* Post pages */
 .band-post .band-in { padding-top:18px; }
@@ -106,4 +106,4 @@ article .cover { padding:10px; background:var(--paper); border:2px solid var(--f
 .thumb { flex:0 0 96px; display:block; }
 .thumb img { display:block; width:96px; height:96px; object-fit:cover; padding:3px; background:var(--paper); border:2px solid var(--fg); box-shadow:5px 5px 0 var(--accent); }
 .item .title { display:inline-block; }
-.band .portrait figcaption { color:#c9d4ff; }
+.band .portrait figcaption { color:#ffe9c9; }

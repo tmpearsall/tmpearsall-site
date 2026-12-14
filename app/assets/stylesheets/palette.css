@@ -1,16 +1,19 @@
-/* Bold palette after Matisse's cut-outs: ultramarine, yellow, red, orange on warm paper. Edit freely. */
+/* Palette from the walls: only Zee's colors from her paintings: orange ground, crimson, gold, deep green, brown and black, with Flohr's amber at night. Edit freely. */
 :root {
-  --primary: #1d3fb8;
-  --primary-deep: #122a7d;
-  --primary-soft: #dfe6fb;
-  --yellow: #f6c514;
-  --red: #d8281e;
-  --orange: #ee7d1a;
-  --accent: #e8a200;
-  --text: #1d1814;
-  --mut: #5a5047;
-  --line: #e0cf9f;
-  --bg: #f7e8c0;
-  --paper: #fffaf0;
-  --foot: #14110e;
+  --primary: #1f6b4a;
+  --primary-deep: #14402c;
+  --primary-soft: #f9dfc0;
+  --yellow: #f2b81c;
+  --red: #d6301f;
+  --orange: #f0a868;
+  --green: #1f6b4a;
+  --crimson: #b0122f;
+  --brown: #6b3a1a;
+  --accent: #c8901a;
+  --text: #231208;
+  --mut: #5a3d29;
+  --line: #e0b27a;
+  --bg: #f59a45;
+  --paper: #fff1dc;
+  --foot: #3a1f0e;
 }
