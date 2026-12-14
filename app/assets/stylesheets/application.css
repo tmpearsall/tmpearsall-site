@@ -1,7 +1,7 @@
 /* Colors come from palette.css; dark-mode overrides live here. Bold and flat, after Matisse's cut-outs; Flohr's amber glow in the dark. */
 :root { --fg: var(--text); --rule: var(--line); --acc: var(--crimson); --stripe: var(--yellow); }
 @media (prefers-color-scheme: dark) {
-  :root { --bg:#14100d; --paper:#1e1813; --fg:#f1e7d3; --mut:#bfae92; --rule:#3a2e24; --acc:#ffb347; --accent:#f6c514; --primary:#14402c; --green:#4fae82; --foot:#0b0908; color-scheme: dark; }
+  :root { --bg:#14100d; --paper:#1e1813; --fg:#f1e7d3; --mut:#bfae92; --rule:#3a2e24; --acc:#ffb347; --accent:#f6c514; --primary:#4a2c14; --green:#c8a06a; --foot:#0b0908; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 ::selection { background:var(--yellow); color:#1d1814; }
