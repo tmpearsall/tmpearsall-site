@@ -15,6 +15,11 @@
 </div></div>
 <% end %>
 
+<figure class="print">
+  <img src="/boat.jpg" alt="A white sailboat, Mañana Mañana, tied up at a snowy marina in a blizzard" width="967" height="510" loading="lazy">
+  <figcaption>Mañana Mañana, my first boat, in the blizzard.</figcaption>
+</figure>
+
 <% if @posts.any? %>
   <section>
     <h2 class="pagehead">Writing</h2>
@@ -33,8 +38,3 @@
     <p><a href="<%= writing_path %>">All writing</a></p>
   </section>
 <% end %>
-
-<figure class="print">
-  <img src="/boat.jpg" alt="A white sailboat, Mañana Mañana, tied up at a snowy marina in a blizzard" width="967" height="510" loading="lazy">
-  <figcaption>Mañana Mañana, my first boat, in the blizzard.</figcaption>
-</figure>
