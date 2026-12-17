@@ -1,8 +1,5 @@
-/* Colors come from palette.css; dark-mode overrides live here. Bold and flat, after Matisse's cut-outs; Flohr's amber glow in the dark. */
-:root { --fg: var(--text); --rule: var(--line); --acc: var(--crimson); --stripe: var(--yellow); }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#14100d; --paper:#1e1813; --fg:#f1e7d3; --mut:#bfae92; --rule:#3a2e24; --acc:#ffb347; --accent:#f6c514; --primary:#4a2c14; --green:#c8a06a; --foot:#0b0908; color-scheme: dark; }
-}
+/* Colors come from palette.css; light only: the dark-mode overrides were removed because palette.css loads after this file and replaced the dark colors, leaving light text on a cream page. Bold and flat, after Matisse's cut-outs; Flohr's amber glow in the dark. */
+:root { color-scheme: light; --fg: var(--text); --rule: var(--line); --acc: var(--crimson); --stripe: var(--yellow); }
 * { box-sizing: border-box; }
 ::selection { background:var(--yellow); color:#1d1814; }
 body { margin:0; background:var(--bg); color:var(--fg); font:19px/1.75 Georgia,"Iowan Old Style","Palatino Linotype",serif; }

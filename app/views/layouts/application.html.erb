@@ -6,6 +6,7 @@
     <% canonical = content_for?(:canonical) ? yield(:canonical) : "#{site_base}#{request.path}" %>
     <title><%= title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
     <meta name="description" content="<%= description %>">
     <link rel="canonical" href="<%= canonical %>">
     <link rel="alternate" type="application/atom+xml" title="<%= site_name %>" href="<%= site_base %>/feed">
