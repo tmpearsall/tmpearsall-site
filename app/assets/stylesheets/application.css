@@ -81,8 +81,6 @@ article .portrait { max-width:26rem; margin:16px 0 26px; }
 .band .hero { padding:0; }
 .band .hero h1 { font-size:2.1rem; white-space:nowrap; margin:0 0 .3em; }
 /* Home: the big name below is the brand, so the header shows only the nav */
-.top:has(+ .band-hero) .brand { display:none; }
-.top:has(+ .band-hero) .bar { justify-content:flex-end; }
 .band .hero h1::after { display:none; }
 .band .lead { color:#fff; }
 .band .btn { color:#fff; border-bottom-color:var(--yellow); }
