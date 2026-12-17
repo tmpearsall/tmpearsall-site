@@ -6,16 +6,16 @@
 <% if @posts.empty? %>
   <p class="empty">Nothing is published here yet.</p>
 <% else %>
-  <ul class="list">
+  <div class="pgrid">
     <% @posts.each do |post| %>
-      <li class="item">
-        <% if post.image_url.present? %><a class="thumb" href="<%= post_path(post) %>" tabindex="-1" aria-hidden="true"><img src="<%= post.image_url %>" alt="" width="96" height="96" loading="lazy"></a><% end %>
-        <div class="item-text">
-          <a class="title" href="<%= post_path(post) %>"><%= post.title %></a>
-          <p class="meta"><%= post_date(post.published_at) %> &middot; <%= post.reading_minutes %> min read</p>
-          <% if post.summary.present? %><p class="sum"><%= post.summary %></p><% end %>
+      <article class="pcard">
+        <% if post.image_url.present? %><a class="pcover" href="<%= post_path(post) %>" tabindex="-1" aria-hidden="true"><img src="<%= post.image_url %>" alt="" loading="lazy"></a><% else %><span class="pcover"></span><% end %>
+        <div class="pbody">
+          <p class="pdate"><%= post_date(post.published_at) %> &middot; <%= post.reading_minutes %> min read</p>
+          <h3><a href="<%= post_path(post) %>"><%= post.title %></a></h3>
+          <% if post.summary.present? %><p class="psum"><%= truncate(post.summary, length: 150, separator: " ") %></p><% end %>
         </div>
-      </li>
+      </article>
     <% end %>
-  </ul>
+  </div>
 <% end %>
