@@ -8,10 +8,13 @@
 <% else %>
   <ul class="list">
     <% @posts.each do |post| %>
-      <li>
-        <a class="title" href="<%= post_path(post) %>"><%= post.title %></a>
-        <p class="meta"><%= post_date(post.published_at) %> &middot; <%= post.reading_minutes %> min read</p>
-        <% if post.summary.present? %><p class="sum"><%= post.summary %></p><% end %>
+      <li class="item">
+        <% if post.image_url.present? %><a class="thumb" href="<%= post_path(post) %>" tabindex="-1" aria-hidden="true"><img src="<%= post.image_url %>" alt="" width="96" height="96" loading="lazy"></a><% end %>
+        <div class="item-text">
+          <a class="title" href="<%= post_path(post) %>"><%= post.title %></a>
+          <p class="meta"><%= post_date(post.published_at) %> &middot; <%= post.reading_minutes %> min read</p>
+          <% if post.summary.present? %><p class="sum"><%= post.summary %></p><% end %>
+        </div>
       </li>
     <% end %>
   </ul>
