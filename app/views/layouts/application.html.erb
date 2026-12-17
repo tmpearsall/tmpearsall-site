@@ -37,7 +37,7 @@
 
   <body>
     <header class="top"><div class="bar"><a class="brand" href="<%= root_path %>"><%= site_name %></a>
-      <nav><a href="<%= about_path %>">About</a><a href="<%= publications_path %>">Publications</a><a href="<%= writing_path %>">Writing</a></nav></div></header>
+      <nav><a href="<%= about_path %>">About</a><a href="<%= publications_path %>">Companies</a><a href="<%= writing_path %>">Writing</a></nav></div></header>
     <%= yield(:band) if content_for?(:band) %>
     <main><%= yield %></main>
     <footer class="foot">
