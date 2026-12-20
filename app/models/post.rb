@@ -32,7 +32,10 @@ class Post < ApplicationRecord
     post.status = "draft" if post.new_record?
     post.save!
     case data["status"]
-    when "published" then post.publish! unless post.published?
+    when "published"
+      # An optional "published_at" keeps the original date of a piece moved here from another site.
+      at = data["published_at"].present? ? Time.zone.parse(data["published_at"]) : Time.current
+      post.publish!(at: at) unless post.published?
     when "draft" then post.unpublish! if post.published?
     end
     post
