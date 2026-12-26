@@ -1,31 +1,43 @@
-# SQLite. Versions 3.8.0 and up are supported.
-#   gem install sqlite3
-#
-#   Ensure the SQLite 3 gem is defined in your Gemfile
-#   gem "sqlite3"
-#
+# The site's own small SQLite databases (cache, queue, cable) live on the Render disk.
+# Posts do NOT live here: they are rows in the shared osparna Postgres (see `shared` below).
 default: &default
   adapter: sqlite3
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   timeout: 5000
 
+# The shared osparna Postgres (Supabase) holds every post for tmpearsall, oluwadi, doayni and osparna.
+# Publishing a post is a row update there, so it needs no commit and no deploy. Same URL rule as doayni:
+# SUPABASE_DB_URL, or SUPABASE_DB_PASSWORD for the standard pooler URL.
+shared: &shared
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  url: <%= ENV["SUPABASE_DB_URL"].presence || "postgresql://postgres.yfvmnuiistivuxipafzc:#{ERB::Util.url_encode(ENV.fetch('SUPABASE_DB_PASSWORD', 'postgres'))}@aws-1-us-west-2.pooler.supabase.com:6543/postgres?sslmode=require" %>
+  prepared_statements: false
+  database_tasks: false
+
 development:
-  <<: *default
-  database: storage/development.sqlite3
+  primary:
+    <<: *default
+    database: storage/development.sqlite3
+  shared:
+    <<: *shared
 
-# Warning: The database defined as "test" will be erased and
-# re-generated from your development database when you run "rake".
-# Do not set this db to the same as development or production.
+# Tests never touch the shared Postgres: they use a throwaway SQLite stand-in for the posts table.
 test:
-  <<: *default
-  database: storage/test.sqlite3
+  primary:
+    <<: *default
+    database: storage/test.sqlite3
+  shared:
+    <<: *default
+    database: storage/test_shared.sqlite3
 
-# Store production database in the storage/ directory, which by default
-# is mounted as a persistent Docker volume in config/deploy.yml.
 production:
   primary:
     <<: *default
     database: storage/production.sqlite3
+  shared:
+    <<: *shared
   cache:
     <<: *default
     database: storage/production_cache.sqlite3
